@@ -1,6 +1,6 @@
 # Architecture
 
-**Last verified:** 2026-11-10 (default BRAND=overwire cutover; content-script ids; licensing e-core; ADR-031/032)
+**Last verified:** 2026-11-11 (Stripe live license Worker + Payment Links; default BRAND=overwire; licensing e-core; ADR-031/032)
 
 ## Pipeline
 
@@ -32,7 +32,7 @@ Workbench (separate from RuleCompiler):
 | `api-client` | API Tester A–C: collections, send, scripts, dual-scope Apply Detour; runner/power; OAuth/SigV4/Digest, cookies, GraphQL/WS/SSE, visualizer, folder sync, capture | `extension/src/api-client/` + `ApiTester.svelte` + `ApiTesterPower.svelte` + `ApiTesterAdvanced.svelte` |
 | `db-client` | Databases workbench + JSON-RPC to brand `nativeHostName` (`com.overwire.db`; dual-register / fallback `com.detour.db`) | `extension/src/db-client/` + `cli/src/db/` + `Databases.svelte` + `entrypoints/options/db/*` (A–D + plans 034–036 UX) |
 | Brand pack | Build-time `BRAND` / `BRAND_DIR` → sole in-tree `extension/brands/overwire/` (+ `_template` for external) | `wxt.config.ts`, `brands/types.ts`, `virtual:brand-tokens`, `@wxt-dev/auto-icons` |
-| `licensing` | Offline Ed25519 OWPRO verify; LicenseBadge/Modal; MIT core ungated (Approved) | `extension/src/licensing/verify.ts` + `ui/LicenseBadge.svelte` + `ui/LicenseModal.svelte`; public key `LICENSE_VERIFY_PUBLIC_KEY` / `import.meta.env.LICENSE_VERIFY_PUBLIC_KEY`; Stripe webhook template `detour-web/workers/license-webhook/` |
+| `licensing` | Offline Ed25519 OWPRO verify; LicenseBadge/Modal; MIT core ungated (Approved) | `extension/src/licensing/verify.ts` + `ui/LicenseBadge.svelte` + `ui/LicenseModal.svelte`; public key `LICENSE_VERIFY_PUBLIC_KEY` / `import.meta.env.LICENSE_VERIFY_PUBLIC_KEY`; Stripe Workers: sandbox `overwire-license-webhook-sandbox` + live `overwire-license-webhook` (`overwire-web/workers/license-webhook/`; prod config `wrangler.production.jsonc`); live Payment Links in `overwire-web/site.config.ts` `paymentLinks` |
 
 ## Databases helper (Slices A–D + Connection options + partner hooks, ADR-027/029/030)
 

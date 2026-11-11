@@ -306,9 +306,12 @@
 ## Licensing (offline OWPRO)
 
 - Build embeds **public** verify key only via `LICENSE_VERIFY_PUBLIC_KEY` / `BRAND_LICENSE_VERIFY_PUBLIC_KEY` → `import.meta.env.LICENSE_VERIFY_PUBLIC_KEY`. Empty key ⇒ every paste fails open to **MIT Free** (`reason: no-verify-key`). Never commit the Ed25519 private signing key
-- Signature covers the **payload segment string** (UTF-8 of the base64url payload), matching `detour-web/workers/license-webhook/` — not the decoded JSON bytes
+- Signature covers the **payload segment string** (UTF-8 of the base64url payload), matching `overwire-web/workers/license-webhook/` — not the decoded JSON bytes
 - Managed org key (`storage.managed.licenseKey` + `managed_schema.json`) wins when valid; otherwise local paste. Invalid/expired/missing never locks MIT core
 - No phone-home refresh — background only re-verifies the stored key on boot / startup / install / `licenseKey` change
+- **Sandbox vs live Workers are separate:** `overwire-license-webhook-sandbox` (`SANDBOX_ECHO_LICENSE=1`) vs `overwire-license-webhook` (`wrangler.production.jsonc`, no echo). Key material paths: `~/.config/overwire/license-sandbox/` vs `license-production/` (never git)
+- **Never** put Stripe `test_` / sandbox Payment Link URLs into `site.config.ts` `paymentLinks`. Live URLs only. Without `STRIPE_SECRET_KEY` on the Worker, license keys still issue but Customer `metadata.overwire_license_key` attach stays `attached:false`
+- Stripe Tax live: empty registrations + Tax Settings `pending`/`head_office` missing blocks automatic tax; Payment Links can ship with `automatic_tax.enabled=false` until human completes Dashboard tax setup
 
 ## CI and packaging
 

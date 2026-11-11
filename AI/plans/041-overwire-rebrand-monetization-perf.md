@@ -88,7 +88,7 @@ Core MIT features stay free forever, local-only, account-free. Paid tiers via of
 - [x] `AI/specs/licensing.md` **Approved** (Hamza, 2026-11-10)
 - [x] Non-gating Worker template `detour-web/workers/license-webhook/` (env placeholders only; no secrets; email stub)
 - [x] **e-monetization-core:** `extension/src/licensing/verify.ts` + unit tests, background refresh, LicenseBadge/LicenseModal, Options header + Popup footer pills (2026-11-10). MIT core stays free; `isProUnlocked`/`isTeamUnlocked` helpers for later CTAs
-- [ ] Stripe Payment Links + live webhook deploy (ops; after Hamza ask) + bake `LICENSE_VERIFY_PUBLIC_KEY` into builds
+- [x] Stripe live Payment Links + production webhook Worker deploy (2026-11-11 Phase B partial) + bake production `LICENSE_VERIFY_PUBLIC_KEY` into local builds — leftovers: Stripe Tax head office/registrations, `sk_live` for Customer metadata attach, live card smoke
 - [ ] Tier matrix upgrade CTAs on Pro/Team-only surfaces (fail open; use licensing helpers)
 
 ## DB big-data architecture (ADR-033 — Wave 1 f–j shipped 2026-11-10)
